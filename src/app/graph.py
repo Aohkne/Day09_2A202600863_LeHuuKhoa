@@ -288,9 +288,8 @@ def build_graph(
 
         # Short-circuit for clarification
         if route.get("status") == "clarification_needed":
-            clarification_q = route.get(
-                "clarification_question",
-                "Bạn có thể cung cấp order_id hoặc customer_id không?",
+            clarification_q = route.get("clarification_question") or (
+                "Bạn có thể cung cấp order_id hoặc customer_id không?"
             )
             final_answer = (
                 f"Status: clarification_needed\nQuestion: {clarification_q}"
